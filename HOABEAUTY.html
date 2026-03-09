@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt Lịch - Spa Mai Hoa</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome cho icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- CSS TÙY CHỈNH (Spa Mai Hoa Theme) --- */
+        :root {
+            --primary-color: #8e44ad; /* Màu tím hoa cà sang trọng */
+            --secondary-color: #f3e5f5; /* Màu nền nhạt */
+            --accent-color: #d4a373; /* Màu vàng đất ấm áp */
+            --text-color: #4a4a4a;
+        }
+
+        body {
+            background-color: var(--secondary-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+        }
+
+        .header-spa {
+            background: linear-gradient(135deg, var(--primary-color), #6c3483);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .header-spa h1 {
+            font-weight: 300;
+            letter-spacing: 2px;
+            font-size: 2.5rem;
+        }
+
+        .header-spa p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .form-container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: #555;
+        }
+
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            padding: 10px 15px;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(142, 68, 173, 0.25);
+        }
+
+        .btn-book {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .btn-book:hover {
+            background-color: #6c3483;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(142, 68, 173, 0.3);
+            color: white;
+        }
+
+        .service-card {
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            background: #fafafa;
+        }
+
+        .service-card:hover {
+            border-color: var(--primary-color);
+            background: #fff;
+        }
+        
+        .service-card input[type="radio"] {
+            display: none; /* Ẩn radio button mặc định */
+        }
+        
+        .service-card.active {
+            border-color: var(--primary-color);
+            background-color: var(--secondary-color);
+            box-shadow: 0 0 10px rgba(142, 68, 173, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header-spa">
+        <div class="container">
+            <h1><i class="fas fa-spa"></i> SPA MAI HOA</h1>
+            <p>Đặt lịch chăm sóc sắc đẹp & thư giãn</p>
+        </div>
+    </div>
+
+    <!-- Form Container -->
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="form-container">
+                    <form id="bookingForm">
+                        
+                        <!-- Phần 1: Thông tin khách hàng -->
+                        <h4 class="section-title">1. Thông tin khách hàng</h4>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label for="fullName" class="form-label">Họ và tên</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                    <input type="text" class="form-control" id="fullName" placeholder="Nguyễn Văn A" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="phone" class="form-label">Số điện thoại</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                                    <input type="tel" class="form-control" id="phone" placeholder="09xxxxxxxx" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">Email (Tùy chọn)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                    <input type="email" class="form-control" id="email" placeholder="example@gmail.com">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="address" class="form-label">Địa chỉ</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-map-marker-alt"></i></span>
+                                    <input type="text" class="form-control" id="address" placeholder="Quận, Huyện...">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phần 2: Chọn dịch vụ -->
+                        <h4 class="section-title">2. Chọn dịch vụ & Thời gian</h4>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-12">
+                                <label class="form-label">Dịch vụ mong muốn</label>
+                                <div class="row g-2">
+                                    <div class="col-md-4">
+                                        <label class="service-card w-100 h-100 d-flex align-items-center justify-content-center">
+                                            <input type="radio" name="service" value="Massage Body" required>
+                                            <i class="fas fa-hands fa-2x mb-2 text-primary"></i>
+                                            <span>Massage Body</span>
+                                        </label>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="service-card w-100 h-100 d-flex align-items-center justify-content-center">
+                                            <input type="radio" name="service" value="Chăm sóc da mặt">
+                                            <i class="fas fa-spa fa-2x mb-2 text-primary"></i>
+                                            <span>Chăm sóc da mặt</span>
+                                        </label>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="service-card w-100 h-100 d-flex align-items-center justify-content-center">
+                                            <input type="radio" name="service" value="Tắm trắng">
+                                            <i class="fas fa-water fa-2x mb-2 text-primary"></i>
+                                            <span>Tắm trắng</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="date" class="form-label">Ngày đặt lịch</label>
+                                <input type="date" class="form-control" id="date" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="time" class="form-label">Giờ bắt đầu</label>
+                                <select class="form-select" id="time" required>
+                                    <option value="" selected disabled>Chọn giờ...</option>
+                                    <option value="09:00">09:00</option>
+                                    <option value="10:00">10:00</option>
+                                    <option value="11:00">11:00</option>
+                                    <option value="13:00">13:00</option>
+                                    <option value="14:00">14:00</option>
+                                    <option value="15:00">15:00</option>
+                                    <option value="16:00">16:00</option>
+                                    <option value="17:00">17:00</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Phần 3: Ghi chú -->
+                        <h4 class="section-title">3. Yêu cầu đặc biệt</h4>
+                        <div class="mb-4">
+                            <label for="notes" class="form-label">Ghi chú thêm (Dị ứng, yêu cầu kỹ thuật viên...)</label>
+                            <textarea class="form-control" id="notes" rows="3" placeholder="Nhập yêu cầu của bạn tại đây..."></textarea>
+                        </div>
+
+                        <!-- Nút Submit -->
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-book btn-lg">
+                                <i class="fas fa-calendar-check"></i> XÁC NHẬN ĐẶT LỊCH
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script>
+        // 1. Xử lý giao diện chọn dịch vụ (Radio Button)
+        const serviceCards = document.querySelectorAll('.service-card');
+        serviceCards.forEach(card => {
+            card.addEventListener('click', function() {
+                // Xóa class active ở tất cả các thẻ
+                serviceCards.forEach(c => c.classList.remove('active'));
+                // Thêm class active cho thẻ được click
+                this.classList.add('active');
+            });
+        });
+
+        // 2. Xử lý sự kiện Submit Form
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Ngăn chặn reload trang
+
+            // Lấy dữ liệu từ form
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                address: document.getElementById('address').value,
+                service: document.querySelector('input[name="service"]:checked')?.value || 'Chưa chọn',
+                date: document.getElementById('date').value,
+                time: document.getElementById('time').value,
+                notes: document.getElementById('notes').value
+            };
+
+            // Kiểm tra đơn giản
+            if(!formData.fullName || !formData.phone || !formData.date || !formData.time) {
+                alert('Vui lòng điền đầy đủ thông tin bắt buộc!');
+                return;
+            }
+
+            // Giả lập gửi dữ liệu thành công
+            console.log("Dữ liệu đặt lịch:", formData);
+            
+            // Hiển thị thông báo
+            alert(`Cảm ơn ${formData.fullName}! \nSpa Mai Hoa đã nhận được yêu cầu đặt lịch cho dịch vụ: ${formData.service} vào lúc ${formData.time} ngày ${formData.date}. \nChúng tôi sẽ liên hệ lại sớm.`);
+
+            // Reset form (Tùy chọn)
+            // this.reset();
+            // serviceCards.forEach(c => c.classList.remove('active'));
+        });
+    </script>
+</body>
+</html>
